@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { @apply bg-white font-sans text-navy-900 antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.01em; }
+::selection { background: #e9d08f; color: #081735; }
+:focus-visible { outline: 3px solid #cfa44a; outline-offset: 2px; border-radius: 4px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-gold { @apply bg-gradient-to-b from-gold-300 to-gold-500 text-navy-950 shadow-gold hover:from-gold-200 hover:to-gold-400 hover:-translate-y-0.5; }
+  .btn-navy { @apply bg-navy-800 text-white hover:bg-navy-700 hover:-translate-y-0.5; }
+  .btn-ghost { @apply border border-navy-200 bg-white text-navy-800 hover:border-gold-400 hover:text-navy-900; }
+  .btn-ghost-light { @apply border border-white/30 text-white hover:bg-white/10; }
+  .input { @apply w-full rounded-xl border border-navy-100 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-300 transition focus:border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-100; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy-600; }
+  .card { @apply rounded-2xl border border-navy-100/70 bg-white shadow-card; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-600; }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-gold-500; }
+  .prose-dfd { @apply text-[1.05rem] leading-8 text-navy-800; }
+  .prose-dfd h2 { @apply mb-3 mt-10 text-2xl font-semibold text-navy-900; }
+  .prose-dfd h3 { @apply mb-2 mt-8 text-xl font-semibold text-navy-900; }
+  .prose-dfd p { @apply mb-5; }
+  .prose-dfd ul { @apply mb-5 list-disc space-y-2 pl-6 marker:text-gold-500; }
+  .prose-dfd a { @apply font-medium text-navy-600 underline decoration-gold-400 underline-offset-4 hover:text-navy-800; }
+  .prose-dfd em { @apply text-navy-600; }
+}
+
+/* Card-inspired diagonal motif from the business card */
+.diag-navy { clip-path: polygon(0 0, 100% 0, 38% 100%, 0 100%); }
+.hero-bg {
+  background:
+    radial-gradient(900px 500px at 85% 20%, rgba(143, 217, 246, 0.18), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(184, 137, 63, 0.22), transparent 60%),
+    linear-gradient(135deg, #050f26 0%, #0b2358 55%, #122c68 100%);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
