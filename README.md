@@ -28,7 +28,7 @@ On first start the database is created and seeded with services, destinations, t
 ## Deploy (Vercel + Turso)
 SQLite files do not persist on Vercel, so use Turso (hosted libSQL):
 1. Create a Turso database; copy its URL and an auth token.
-2. In Vercel set: `NEXT_PUBLIC_SITE_URL` (the real https domain), `DATABASE_URL` (`libsql://…`), `DATABASE_AUTH_TOKEN`, `AUTH_SECRET` (`openssl rand -base64 48`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+2. In Vercel set: `NEXT_PUBLIC_SITE_URL` (the real https domain), `AUTH_SECRET` (`openssl rand -base64 48`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`. For the database, either connect the Turso integration (it provides `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, which the app reads automatically) or set `DATABASE_URL` (`libsql://…`) and `DATABASE_AUTH_TOKEN` yourself. In production the first admin account is only created when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are both set.
 3. Deploy. Tables and seed data are created on first request.
 4. Submit `https://your-domain/sitemap.xml` in Google Search Console.
 
