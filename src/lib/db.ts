@@ -2,13 +2,16 @@ import { createClient, type Client, type InValue } from "@libsql/client";
 import bcrypt from "bcryptjs";
 import { seedContent } from "./seed";
 
-// Local dev uses a file database. In production set DATABASE_URL to a Turso
-// (libsql://) URL plus DATABASE_AUTH_TOKEN so data survives serverless deploys.
+// Local dev uses a file database. In production use a Turso (libsql://) database
+// so data survives serverless deploys. The Vercel Turso integration provides
+// TURSO_DATABASE_URL and TURSO_AUTH_TOKEN; DATABASE_URL and DATABASE_AUTH_TOKEN
+// work too and take priority if both are set.
 const globalForDb = globalThis as unknown as { __dfd?: { client: Client; ready: Promise<void> } };
 
 function init() {
-  const url = process.env.DATABASE_URL || "file:./data/dfd.db";
-  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
+  const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || "file:./data/dfd.db";
+  const authToken = process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined;
+  const client = createClient({ url, authToken });
   const ready = bootstrap(client);
   return { client, ready };
 }
@@ -99,13 +102,21 @@ async function bootstrap(client: Client) {
 
   const users = await client.execute("SELECT COUNT(*) AS n FROM users");
   if (Number(users.rows[0][0]) === 0) {
-    const email = (process.env.ADMIN_EMAIL || "admin@example.com").toLowerCase();
-    const password = process.env.ADMIN_PASSWORD || "change-this-password";
-    const hash = await bcrypt.hash(password, 12);
-    await client.execute({
-      sql: "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'admin')",
-      args: ["Site Administrator", email, hash],
-    });
+    const isProd = process.env.NODE_ENV === "production";
+    const hasAdminEnv = Boolean(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD);
+    // Never create an admin with the well-known default credentials on a live site.
+    // Set ADMIN_EMAIL and ADMIN_PASSWORD, then redeploy, to create the first admin.
+    if (isProd && !hasAdminEnv) {
+      console.error("ADMIN_EMAIL and ADMIN_PASSWORD are not set; skipping first admin account.");
+    } else {
+      const email = (process.env.ADMIN_EMAIL || "admin@example.com").toLowerCase();
+      const password = process.env.ADMIN_PASSWORD || "change-this-password";
+      const hash = await bcrypt.hash(password, 12);
+      await client.execute({
+        sql: "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'admin')",
+        args: ["Site Administrator", email, hash],
+      });
+    }
   }
 
   const svc = await client.execute("SELECT COUNT(*) AS n FROM services");
