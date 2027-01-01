@@ -67,6 +67,7 @@ export function Footer() {
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-navy-300 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name} All rights reserved.</p>
           <p>Built for travellers who want to go with confidence.</p>
+          <p>Designed by <a href="https://www.correctmarketer.com.ng/services/best-web-development-company-in-lagos-nigeria" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "underline" }}>Correct Marketer NG</a></p>
         </div>
       </div>
     </footer>
