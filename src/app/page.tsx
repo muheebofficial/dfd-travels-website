@@ -33,7 +33,7 @@ const homeFaqs = [
   },
   {
     q: "Where are your offices?",
-    a: "Our head office is at 6 Bompai Road, Kano, and our Abuja branch is at No. 7 Aminu Kano Way, FCT. You can also reach us on WhatsApp or by phone on 0806 944 1413.",
+    a: "Our head office is at 6 Bompai Road, Kano, and our Abuja branch is at No. 7 Aminu Kano Way, FCT. You can also reach us on WhatsApp or by phone on +234 806 944 1413.",
   },
   {
     q: "How will I know a payment request is genuine?",

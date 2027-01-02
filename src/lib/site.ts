@@ -9,7 +9,7 @@ export const site = {
     "DFD Travels & Tours is a Nigerian travel agency offering flight tickets, Umrah packages, visa assistance, work visa placement and holiday tours from our offices in Kano and Abuja.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   phone: "+2348069441413",
-  phoneDisplay: "0806 944 1413",
+  phoneDisplay: "+234 806 944 1413",
   email: "dfdtraveltours@gmail.com",
   whatsapp: "https://wa.me/2348069441413",
   instagram: "https://www.instagram.com/dfdtraveltours",

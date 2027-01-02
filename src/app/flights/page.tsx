@@ -109,7 +109,7 @@ export default async function FlightsPage({ searchParams }: { searchParams: Prom
                 );
               })}
             </ul>
-            <p className="mt-6 text-sm text-navy-500">Prefer to talk it through? Call <a className="font-semibold text-navy-700 underline decoration-gold-400" href="tel:+2348069441413">0806 944 1413</a> or message us on WhatsApp.</p>
+            <p className="mt-6 text-sm text-navy-500">Prefer to talk it through? Call <a className="font-semibold text-navy-700 underline decoration-gold-400" href="tel:+2348069441413">+234 806 944 1413</a> or message us on WhatsApp.</p>
           </>
         )}
 
