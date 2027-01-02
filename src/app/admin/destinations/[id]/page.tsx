@@ -13,7 +13,7 @@ const fields: FieldDef[] = [
   { name: "tag", label: "Label", help: "Optional badge, e.g. Umrah, Popular, Work visa." },
   { name: "summary", label: "Summary", type: "textarea", rows: 3, required: true },
   { name: "slug", label: "URL slug", help: "Leave blank to build it from the city." },
-  { name: "image", label: "Image URL", help: "Optional, reserved for destination photos." },
+  { name: "image", label: "Image URL", help: "Optional. Leave blank to use the default photo." },
   { name: "sort", label: "Sort order", type: "number" },
   { name: "published", label: "Visible on the website", type: "checkbox" },
 ];

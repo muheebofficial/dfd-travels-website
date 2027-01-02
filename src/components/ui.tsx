@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon, WhatsAppIcon } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { breadcrumbs } from "@/lib/jsonld";
 import { fmtDate, readingMinutes } from "@/lib/utils";
 import { site, whatsappLink } from "@/lib/site";
+import { destinationPhoto } from "@/lib/destination-photos";
 import type { Destination, Post, Service } from "@/lib/db";
 
 export function PageHero({
@@ -65,11 +67,16 @@ const tones = [
   "from-navy-700 to-sky-700", "from-navy-950 to-navy-700", "from-gold-800 to-navy-800",
 ];
 export function DestinationCard({ d, i = 0 }: { d: Destination; i?: number }) {
+  const photo = destinationPhoto(d);
   return (
     <Link href={`/destinations/${d.slug}`} className="group relative block overflow-hidden rounded-2xl shadow-card transition duration-300 hover:-translate-y-1">
       <div className={`relative aspect-[4/5] bg-gradient-to-br ${tones[i % tones.length]} p-6 text-white`}>
-        <span aria-hidden="true" className="absolute -bottom-4 -right-2 font-display text-[7rem] font-bold leading-none text-white/10 transition duration-500 group-hover:scale-110 group-hover:text-white/20">{d.iata}</span>
-        <span aria-hidden="true" className="absolute right-5 top-5 h-20 w-20 rounded-full border border-white/20" />
+        {photo && (
+          <>
+            <Image src={photo} alt={`${d.city}, ${d.country}`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/45 to-navy-900/10" />
+          </>
+        )}
         {d.tag && <span className="relative inline-block rounded-full bg-white/15 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-wider backdrop-blur">{d.tag}</span>}
         <div className="absolute inset-x-6 bottom-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-200">{d.country}</p>
